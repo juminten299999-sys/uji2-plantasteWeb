@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Eksklusif - PLANTASTE</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://use.fontawesome.com/releases/v6.4.0/js/all.js" crossorigin="anonymous"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #2E8B57;
+            --primary-light: #3da66b;
+            --primary-dark: #1f5f3a;
+            --accent: #e67e22;
+            --dark: #0a0a0a;
+            --transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Outfit', sans-serif; 
+            background: #000;
+            color: #fff; 
+            overflow-x: hidden;
+            cursor: default;
+        }
+        
+        html { scroll-behavior: smooth; }
+
+        /* LOADING OPTIMIZED */
+        .preloader {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100000;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-logo {
+            font-family: 'Playfair Display';
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 2px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .loader-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        /* NAVBAR - SIMPLIFIED */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display';
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-home {
+            background: var(--primary);
+            color: #fff !important;
+            padding: 8px 20px;
+            border-radius: 25px;
+        }
+
+        /* CATALOG HERO - OPTIMIZED */
+        .catalog-hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 5% 80px;
+            background: linear-gradient(135deg, #000, #111);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .catalog-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(46, 139, 87, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(230, 126, 34, 0.05) 0%, transparent 50%);
+        }
+
+        .catalog-hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 800px;
+        }
+
+        .catalog-title {
+            font-family: 'Playfair Display';
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff, var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .catalog-desc {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.7);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* PRODUCT SECTION - OPTIMIZED */
+        .product-section {
+            padding: 80px 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-section:nth-child(even) {
+            background: linear-gradient(135deg, rgba(46, 139, 87, 0.03), transparent);
+        }
+
+        .product-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        @media (max-width: 992px) {
+            .product-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        /* IMAGE AREA */
+        .prod-image-area {
+            position: relative;
+        }
+
+        .image-frame {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            transition: var(--transition);
+            background: #111;
+        }
+
+        .image-frame:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(46, 139, 87, 0.2);
+        }
+
+        .main-img-frame {
+            width: 100%;
+            height: 500px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .image-frame:hover .main-img-frame img {
+            transform: scale(1.05);
+        }
+
+        .image-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--primary);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+
+        /* INFO AREA */
+        .prod-info-area {
+            padding: 30px;
+        }
+
+        .prod-title {
+            font-family: 'Playfair Display';
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .price-tag {
+            display: inline-block;
+            background: rgba(46, 139, 87, 0.1);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 10px 25px;
+            border-radius: 25px;
+            font-family: 'Space Grotesk';
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            transition: var(--transition);
+        }
+
+        .price-tag:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .prod-desc {
+            color: rgba(255,255,255,0.8);
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .features-list li {
+            padding: 10px 0;
+            color: rgba(255,255,255,0.7);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .features-list i {
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        /* VARIANT GRID */
+        .variant-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .variant-grid {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .variant-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+            background: #111;
+        }
+
+        .variant-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .variant-circle.active {
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .variant-circle:hover {
+            border-color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        /* BUTTONS */
+        .order-section {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn-catalog {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary);
+            color: #fff;
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-catalog:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(46, 139, 87, 0.3);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+
+        .btn-whatsapp:hover {
+            background: #128C7E;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+        }
+
+        /* SIZE SELECTOR */
+        .size-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .size-option {
+            padding: 8px 20px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            color: rgba(255,255,255,0.7);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .size-option.active,
+        .size-option:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #000;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 60px 5% 30px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display';
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .footer-desc {
+            color: rgba(255,255,255,0.6);
+            max-width: 500px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.9rem;
+        }
+
+        /* SCROLL TOP */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-5px);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 12px 5%;
+            }
+            
+            .nav-links {
+                gap: 15px;
+                font-size: 0.85rem;
+            }
+            
+            .catalog-hero {
+                padding: 100px 5% 60px;
+            }
+            
+            .main-img-frame {
+                height: 350px;
+            }
+            
+            .variant-circle {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .btn-catalog {
+                padding: 12px 25px;
+                font-size: 0.9rem;
+            }
+            
+            .scroll-top {
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                flex-direction: column;
+                align-items: flex-start;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background: rgba(0,0,0,0.95);
+                padding: 20px;
+                display: none;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-toggle {
+                display: block;
+                font-size: 1.5rem;
+                cursor: pointer;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOADING - OPTIMIZED -->
+    <div class="preloader">
+        <div class="loader-content">
+            <div class="loader-logo">PLANTASTE</div>
+            <div class="loader-bar">
+                <div class="loader-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">PLANTASTE</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-home">← Back to Home</a>
+            <a href="#obby">Obby Series</a>
+            <a href="#kapsy">Kapsy Series</a>
+            <a href="#salamander">Salamander</a>
+            <a href="#bowlby">Bowlby</a>
+        </div>
+    </nav>
+
+    <!-- CATALOG HERO -->
+    <section class="catalog-hero">
+        <div class="catalog-hero-content">
+            <h1 class="catalog-title">Full Collection Catalog</h1>
+            <p class="catalog-desc">Explore our complete range of premium pottery. Each piece is crafted with precision and designed to bring nature's beauty into your space.</p>
+        </div>
+    </section>
+
+    <!-- OBBY SERIES -->
+    <section class="product-section" id="obby">
+        <div class="product-container">
+            <div class="prod-image-area" data-aos="fade-right">
+                <div class="image-frame">
+                    <div class="image-badge">BEST SELLER</div>
+                    <div class="main-img-frame">
+                        <img src="assets/image/Obby Bercak Terrazo-putih.png" id="main-obby" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1583160372002-3a9f9eee9b76?w=800&q=80&auto=format&fit=crop'">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="prod-info-area" data-aos="fade-left">
+                <h2 class="prod-title">Obby Series</h2>
+                <div class="price-tag">Rp 112.500+</div>
+                
+                <p class="prod-desc">
+                    Classic terracotta design with natural terrazzo speckles. Available in multiple elegant colors with premium glossy finish.
+                </p>
+                
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> Premium terracotta material</li>
+                    <li><i class="fas fa-check"></i> Glossy durable finish</li>
+                    <li><i class="fas fa-check"></i> Two sizes: Ø30cm & Ø40cm</li>
+                    <li><i class="fas fa-check"></i> Perfect for large indoor plants</li>
+                </ul>
+                
+                <div>
+                    <span class="variant-label">Available Colors:</span>
+                    <div class="variant-grid">
+                        <div class="variant-circle active" onclick="changeImage('assets/image/Obby Bercak Terrazo-putih.png', 'main-obby', this)" title="White">
+                            <img src="assets/image/Obby Bercak Terrazo-putih.png" loading="lazy">
+                        </div>
+                        <div class="variant-circle" onclick="changeImage('assets/image/Obby Bercak Terrazo-abu.png', 'main-obby', this)" title="Gray">
+                            <img src="assets/image/Obby Bercak Terrazo-abu.png" loading="lazy">
+                        </div>
+                        <div class="variant-circle" onclick="changeImage('assets/image/Obby Bercak Terrazo-hitam.png', 'main-obby', this)" title="Black">
+                            <img src="assets/image/Obby Bercak Terrazo-hitam.png" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="size-selector">
+                    <span class="size-option active" onclick="selectSize(this)">Ø30cm</span>
+                    <span class="size-option" onclick="selectSize(this)">Ø40cm</span>
+                </div>
+                
+                <div class="order-section">
+                    <a href="https://wa.me/628123456789?text=Halo%20PLANTASTE,%20saya%20tertarik%20Obby%20Series" 
+                       class="btn-catalog btn-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>Order via WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KAPSY SERIES -->
+    <section class="product-section" id="kapsy">
+        <div class="product-container">
+            <div class="prod-image-area" data-aos="fade-left">
+                <div class="image-frame">
+                    <div class="image-badge">POPULAR</div>
+                    <div class="main-img-frame">
+                        <img src="assets/image/kapsy-putih.png" id="main-kapsy" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=800&q=80&auto=format&fit=crop'">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="prod-info-area" data-aos="fade-right">
+                <h2 class="prod-title">Kapsy Series</h2>
+                <div class="price-tag">Rp 151.300+</div>
+                
+                <p class="prod-desc">
+                    Minimalist cylindrical design that fits any interior style. Our best-selling series with smooth finish and elegant color options.
+                </p>
+                
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> Minimalist cylindrical design</li>
+                    <li><i class="fas fa-check"></i> Premium glossy finish</li>
+                    <li><i class="fas fa-check"></i> Solid & terrazzo variants</li>
+                    <li><i class="fas fa-check"></i> Height: 35cm, Diameter: 25cm</li>
+                </ul>
+                
+                <div>
+                    <span class="variant-label">Available Colors:</span>
+                    <div class="variant-grid">
+                        <div class="variant-circle active" onclick="changeImage('assets/image/kapsy-putih.png', 'main-kapsy', this)" title="White">
+                            <img src="assets/image/kapsy-putih.png" loading="lazy">
+                        </div>
+                        <div class="variant-circle" onclick="changeImage('assets/image/kaspy-putihbintik.png', 'main-kapsy', this)" title="White Speckle">
+                            <img src="assets/image/kaspy-putihbintik.png" loading="lazy">
+                        </div>
+                        <div class="variant-circle" onclick="changeImage('assets/image/kapsy-gold.png', 'main-kapsy', this)" title="Gold">
+                            <img src="assets/image/kapsy-gold.png" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-section">
+                    <a href="https://wa.me/628123456789?text=Halo%20PLANTASTE,%20saya%20tertarik%20Kapsy%20Series" 
+                       class="btn-catalog btn-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>Order via WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SALAMANDER -->
+    <section class="product-section" id="salamander">
+        <div class="product-container">
+            <div class="prod-image-area" data-aos="fade-right">
+                <div class="image-frame">
+                    <div class="image-badge">TEXTURE</div>
+                    <div class="main-img-frame">
+                        <img src="assets/image/salamander15cube-putihbintik-1.png" id="main-salamander" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1493612276216-ee3925520721?w=800&q=80&auto=format&fit=crop'">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="prod-info-area" data-aos="fade-left">
+                <h2 class="prod-title">Salamander</h2>
+                <div class="price-tag">Rp 71.000+</div>
+                
+                <p class="prod-desc">
+                    Artistic terrazzo speckle texture with precise cylindrical form. Perfect for adding natural texture to your space.
+                </p>
+                
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> Artistic terrazzo texture</li>
+                    <li><i class="fas fa-check"></i> Multiple diameter options</li>
+                    <li><i class="fas fa-check"></i> Durable ceramic material</li>
+                    <li><i class="fas fa-check"></i> Indoor/outdoor use</li>
+                </ul>
+                
+                <div>
+                    <span class="variant-label">View Angles:</span>
+                    <div class="variant-grid">
+                        <div class="variant-circle active" onclick="changeImage('assets/image/salamander15cube-putihbintik-1.png', 'main-salamander', this)" title="Front View">
+                            <img src="assets/image/salamander15cube-putihbintik-1.png" loading="lazy">
+                        </div>
+                        <div class="variant-circle" onclick="changeImage('assets/image/salamander15cube-putihbintik-2.png', 'main-salamander', this)" title="Side View">
+                            <img src="assets/image/salamander15cube-putihbintik-2.png" loading="lazy">
+                        </div>
+                        <div class="variant-circle" onclick="changeImage('assets/image/salamander15cube-putihbintik-3.png', 'main-salamander', this)" title="Top View">
+                            <img src="assets/image/salamander15cube-putihbintik-3.png" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-section">
+                    <a href="https://wa.me/628123456789?text=Halo%20PLANTASTE,%20saya%20tertarik%20Salamander" 
+                       class="btn-catalog btn-whatsapp" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>Order via WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOWLBY SERIES -->
+    <section class="product-section" id="bowlby">
+        <div class="product-container">
+            <div class="prod-image-area" data-aos="fade-left">
+                <div class="image-frame">
+                    <div class="image-badge">MINI</div>
+                    <div class="main-img-frame">
+                        <img src="assets/image/bowlby.png" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1591958911259-bee2173bdccc?w=800&q=80&auto=format&fit=crop'">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="prod-info-area" data-aos="fade-right">
+                <h2 class="prod-title">Bowlby Series</h2>
+                <div class="price-tag">Rp 29.000+</div>
+                
+                <p class="prod-desc">
+                    Charming bowl-shaped pots perfect for succulents, cacti, or decorative items. Compact size ideal for tabletops.
+                </p>
+                
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> Bowl-shaped design</li>
+                    <li><i class="fas fa-check"></i> Perfect for succulents</li>
+                    <li><i class="fas fa-check"></i> Multiple color options</li>
+                    <li><i class="fas fa-check"></i> Tabletop display</li>
+                </ul>
+                
+                <div class="order-section">
+                    <a href="https://wa.me/628123456789?text=Halo%20PLANTASTE,%20saya%20tertarik%20Bowlby%20Series" 
+                       class="btn-catalog btn-whatsapp" target="_blank">
+                        <i class="fab fa-waspsapp"></i>
+                        <span>Order via WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">PLANTASTE</div>
+        <p class="footer-desc">Premium pottery collection bringing nature's beauty to your space since 2019.</p>
+        
+        <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+            <a href="index.html" class="social-link"><i class="fas fa-home"></i></a>
+        </div>
+        
+        <div class="footer-bottom">
+            &copy; 2024 PLANTASTE. All rights reserved. | Jakarta Timur
+        </div>
+    </footer>
+
+    <!-- SCROLL TOP -->
+    <div class="scroll-top" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // OPTIMIZED LOADING - LEBIH CEPAT
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.querySelector('.preloader').classList.add('hidden');
+            }, 800); // Loading hanya 0.8 detik
+        });
+
+        // Progress bar simulation
+        let progress = 0;
+        const progressBar = document.querySelector('.loader-progress');
+        const interval = setInterval(() => {
+            progress += 10;
+            if (progressBar) progressBar.style.width = progress + '%';
+            if (progress >= 100) clearInterval(interval);
+        }, 50);
+
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Scroll top button
+        const scrollTopBtn = document.querySelector('.scroll-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Image changer function
+        function changeImage(newSrc, mainId, element) {
+            const mainImg = document.getElementById(mainId);
+            const parent = element.parentElement;
+            
+            // Remove active class from all siblings
+            Array.from(parent.children).forEach(child => {
+                child.classList.remove('active');
+            });
+            
+            // Add active class to clicked element
+            element.classList.add('active');
+            
+            // Smooth image transition
+            mainImg.style.opacity = '0.5';
+            setTimeout(() => {
+                mainImg.src = newSrc;
+                mainImg.style.opacity = '1';
+            }, 200);
+        }
+
+        // Size selector
+        function selectSize(element) {
+            const parent = element.parentElement;
+            Array.from(parent.children).forEach(child => {
+                child.classList.remove('active');
+            });
+            element.classList.add('active');
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Optimize images on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                if (!img.hasAttribute('loading')) {
+                    img.setAttribute('loading', 'lazy');
+                }
+            });
+        });
+
+        // Simple navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(0, 0, 0, 0.98)';
+                navbar.style.backdropFilter = 'blur(20px)';
+            } else {
+                navbar.style.background = 'rgba(0, 0, 0, 0.95)';
+                navbar.style.backdropFilter = 'blur(10px)';
+            }
+        });
+    </script>
+</body>
+</html>
